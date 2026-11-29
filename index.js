@@ -78,7 +78,7 @@ function getPassedScores(array) {
       newScores.push(score);
     }
   }
-  console.log(newScores)
+  console.log(newScores);
   return newScores;
 }
 
@@ -127,6 +127,7 @@ getMessages(messages);
 function getMessagesCount(string) {
   const mesArray = string.split('|');
   console.log(mesArray.length);
+  return mesArray.length;
 }
 
 getMessagesCount(messages);
@@ -153,6 +154,8 @@ function removeMessage(string, message) {
     return line;
   } else {
     alert('Message unavailable');
+    console.log(string);
+    return string;
   }
 }
 
@@ -193,6 +196,7 @@ cancelLastClient(clients);
 
 function getClients(array) {
   console.log(array.join(' → '));
+  return array.join(' → ');
 }
 
 getClients(clients);
