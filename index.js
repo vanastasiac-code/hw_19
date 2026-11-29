@@ -78,6 +78,7 @@ function getPassedScores(array) {
       newScores.push(score);
     }
   }
+  console.log(newScores)
   return newScores;
 }
 
@@ -87,6 +88,7 @@ function getTopScores(array, count) {
   if (count <= 0) {
     const emptyArray = [];
     console.log(emptyArray);
+    return emptyArray;
   } else {
     const topScores = array.slice(-count);
     console.log(topScores);
