@@ -31,7 +31,13 @@ removeProduct(products, 'Monitor');
 
 function replaceProduct(array, oldProduct, newProduct) {
   const i = array.indexOf(oldProduct);
-  array.splice(i, 1, newProduct);
+
+  if (i !== -1) {
+    array.splice(i, 1, newProduct);
+    console.log(array);
+  } else {
+    alert('Product unavailable');
+  }
   return array;
 }
 
@@ -39,6 +45,7 @@ replaceProduct(products, 'Tablet', 'E-book');
 
 function checkProduct(array, product) {
   const check = array.includes(product);
+  return check;
 }
 
 checkProduct(products, 'Mouse');
@@ -46,7 +53,9 @@ checkProduct(products, 'E-book');
 checkProduct(products, 'Stylus');
 
 function getProducts(array) {
-  console.log(array.join(', '));
+  const getting = array.join(', ');
+  console.log(getting);
+  return getting;
 }
 
 getProducts(products);
@@ -69,14 +78,20 @@ function getPassedScores(array) {
       newScores.push(score);
     }
   }
-  console.log(newScores);
+  return newScores;
 }
 
 getPassedScores(scores);
 
 function getTopScores(array, count) {
-  const topScores = array.slice(-count);
-  console.log(topScores);
+  if (count <= 0) {
+    const emptyArray = [];
+    console.log(emptyArray);
+  } else {
+    const topScores = array.slice(-count);
+    console.log(topScores);
+    return topScores;
+  }
 }
 getTopScores(scores, 4);
 
@@ -105,16 +120,20 @@ function getMessages(string) {
   return messagesArray;
 }
 
-let mes = getMessages(messages);
+getMessages(messages);
 
 function getMessagesCount(string) {
-  console.log(mes.length);
+  const mesArray = string.split('|');
+  console.log(mesArray.length);
 }
 
 getMessagesCount(messages);
 
 function findMessage(string, message) {
-  console.log(mes.includes(message));
+  const messageArray = string.split('|');
+  const includes = messageArray.includes(message);
+  console.log(includes);
+  return includes;
 }
 
 findMessage(messages, 'Hello');
@@ -124,10 +143,15 @@ findMessage(messages, 'Maybe');
 function removeMessage(string, message) {
   const array = string.split('|');
   const indexArray = array.indexOf(message);
-  const del = array.splice(indexArray, 1);
-  const line = array.join('|');
-  console.log(line);
-  return line;
+
+  if (indexArray !== -1) {
+    const del = array.splice(indexArray, 1);
+    const line = array.join('|');
+    console.log(line);
+    return line;
+  } else {
+    alert('Message unavailable');
+  }
 }
 
 removeMessage(messages, 'See you tomorrow');
@@ -166,7 +190,7 @@ function cancelLastClient(array) {
 cancelLastClient(clients);
 
 function getClients(array) {
-  console.log(array.join('→'));
+  console.log(array.join(' → '));
 }
 
 getClients(clients);
