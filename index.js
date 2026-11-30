@@ -48,9 +48,9 @@ function checkProduct(array, product) {
   return check;
 }
 
-checkProduct(products, 'Mouse');
-checkProduct(products, 'E-book');
-checkProduct(products, 'Stylus');
+console.log(checkProduct(products, 'Mouse'));
+console.log(checkProduct(products, 'E-book'));
+console.log(checkProduct(products, 'Stylus'));
 
 function getProducts(array) {
   const getting = array.join(', ');
@@ -160,6 +160,8 @@ function removeMessage(string, message) {
 }
 
 removeMessage(messages, 'See you tomorrow');
+removeMessage(messages, 'Hi');
+removeMessage(messages, 'We can meet');
 
 // Завдання 4. Управління чергою клієнтів
 const clients = ['Anna', 'John', 'Kate', 'Michael', 'Sophia'];
